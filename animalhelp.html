@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Injured Animal</title>
+    <link rel="stylesheet" href="animalhelp.css">
+
+</head>
+<body>
+    <header>
+        <h1>Report Injured Animal</h1>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <form id="reportForm" enctype="multipart/form-data">
+                <label for="animalImage">Upload Photo of Injured Animal:</label>
+                <input type="file" id="animalImage" name="animalImage" accept="image/*" required>
+
+                <label for="animalDescription">Animal's Condition:</label>
+                <textarea id="animalDescription" name="animalDescription" placeholder="Describe the animal's condition" required></textarea>
+
+                <label for="location">Location of the Animal:</label>
+                <button type="button" id="getLocationBtn">Share Location</button>
+                <input type="text" id="animalLocation" name="animalLocation" readonly placeholder="Location will appear here">
+
+                <button type="submit">Submit Report</button>
+            </form>
+        </section>
+
+        <!-- <section class="map-section">
+            <h2>Location on Map</h2>
+            <div id="mapContainer">
+                <iframe id="googleMap" src="https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=LATITUDE,LONGITUDE" width="100%" height="400" style="border:0;" allowfullscreen=""></iframe> 
+
+                <iframe id="googleMap" src="" width="100%" height="400" style="border:0;" allowfullscreen=""></iframe>
+            </div>
+        </section> -->
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Animal Rescue</p>
+    </footer>
+
+    <script>
+        document.getElementById("getLocationBtn").addEventListener("click", getLocation);
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showLocation, showError);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+        
+        function showLocation(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            
+            // Show the location in the input box
+            const locationText = `Latitude: ${lat}, Longitude: ${lon}`;
+            document.getElementById("animalLocation").value = locationText;
+        
+            // Update the map iframe to show the location
+            //const mapSrc = `https://www.google.com/maps/embed/v1/place?key=YOUR_GOOGLE_MAPS_API_KEY&q=${lat},${lon}`;
+            document.getElementById("googleMap").src = mapSrc;
+        }
+        
+        function showError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    alert("User denied the request for Geolocation.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailable.");
+                    break;
+                case error.TIMEOUT:
+                    alert("The request to get user location timed out.");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    alert("An unknown error occurred.");
+                    break;
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById("reportForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+        
+            const animalDescription = document.getElementById("animalDescription").value;
+            const animalLocation = document.getElementById("animalLocation").value;
+            const animalImage = document.getElementById("animalImage").files[0];
+        
+            // Log data to the console (in a real-world scenario, you would send this to a server)
+            console.log('Animal Report Submitted:');
+            console.log('Description:', animalDescription);
+            console.log('Location:', animalLocation);
+            console.log('Image:', animalImage);
+        
+            // Optionally, save data to localStorage (for testing without a backend)
+            localStorage.setItem('animalReport', JSON.stringify({
+                description: animalDescription,
+                location: animalLocation,
+                image: animalImage ? animalImage.name : 'No image uploaded'
+            }));
+        
+            alert("Your report has been submitted!");
+        });
+         
+
+    </script>
+</body>
+</html>

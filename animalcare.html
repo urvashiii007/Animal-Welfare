@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Care Suggestions</title>
+    <style>
+        /* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #666;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #042743;
+    color: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+header p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Container for Animal Cards */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Animal Card Styles */
+.animal-card {
+    background-color: #dcdcdc;
+    width: 280px;
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    padding: 16px;
+    transition: transform 0.2s;
+}
+
+.animal-card:hover {
+    transform: scale(1.05);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.animal-card h2 {
+    margin: 16px 0 8px;
+    font-size: 1.5rem;
+}
+
+.animal-card p {
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.care-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.care-btn:hover {
+    background-color: #45a049;
+}
+
+.care-routine {
+    margin-top: 20px;
+    display: none;
+    text-align: left;
+}
+
+.care-routine h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.care-routine ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.care-routine li {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .animal-card {
+        width: 100%;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Animal Care Suggestions</h1>
+        <p>Click on an animal card to view its care routine.</p>
+    </header>
+    
+    <div class="container" id="animalCardsContainer">
+        <!-- Animal Cards will be injected here by JavaScript -->
+    </div>
+
+    <script>
+        // Simulated API with care instructions for 15 animals
+const animalCareAPI = {
+    "cat": {
+        careRoutine: [
+            "Feed twice a day with high-quality cat food.",
+            "Ensure access to fresh water at all times.",
+            "Provide daily playtime to keep them active.",
+            "Regularly groom to avoid matting and hairballs.",
+            "Take them to the vet for regular checkups."
+        ]
+    },
+    "dog": {
+        careRoutine: [
+            "Feed twice a day with high-quality dog food.",
+            "Ensure access to fresh water at all times.",
+            "Provide daily walks and playtime.",
+            "Groom regularly, especially for long-haired breeds.",
+            "Visit the vet for regular checkups and vaccinations."
+        ]
+    },
+    "rabbit": {
+        careRoutine: [
+            "Provide hay and fresh vegetables daily.",
+            "Ensure access to fresh water at all times.",
+            "Give them space to hop and play freely.",
+            "Provide regular grooming, especially for long-haired rabbits.",
+            "Take them for regular checkups with a vet experienced with rabbits."
+        ]
+    },
+    "hamster": {
+        careRoutine: [
+            "Feed high-quality hamster pellets and fresh fruits/vegetables.",
+            "Provide fresh water in a bottle or bowl.",
+            "Ensure a clean and comfortable cage with bedding material.",
+            "Allow time for play and exercise in a hamster wheel or ball.",
+            "Take them to the vet if you notice any health issues."
+        ]
+    },
+    "parrot": {
+        careRoutine: [
+            "Provide a varied diet including seeds, fruits, and vegetables.",
+            "Ensure access to fresh water at all times.",
+            "Provide regular out-of-cage playtime.",
+            "Clean the cage regularly.",
+            "Provide enrichment activities and toys."
+        ]
+    },
+    "guinea_pig": {
+        careRoutine: [
+            "Feed fresh hay and vegetables daily.",
+            "Provide fresh water in a bottle or bowl.",
+            "Ensure the cage is large enough for them to move freely.",
+            "Provide soft bedding and clean the cage regularly.",
+            "Take them to the vet for regular checkups."
+        ]
+    },
+    "fish": {
+        careRoutine: [
+            "Feed once or twice a day with specialized fish food.",
+            "Keep the tank clean and ensure the water is properly filtered.",
+            "Ensure the water temperature is suitable for the species.",
+            "Change a portion of the water weekly.",
+            "Monitor the fish for signs of illness and treat as necessary."
+        ]
+    },
+    "turtle": {
+        careRoutine: [
+            "Provide a basking area and a suitable water environment.",
+            "Feed fresh vegetables and specialized turtle food.",
+            "Change the water regularly to keep it clean.",
+            "Ensure proper UVB lighting for health.",
+            "Provide regular veterinary checkups."
+        ]
+    },
+    "horse": {
+        careRoutine: [
+            "Feed a balanced diet of hay, grains, and fresh water.",
+            "Provide daily exercise and grooming.",
+            "Ensure access to a clean, dry shelter.",
+            "Check hooves regularly and trim as needed.",
+            "Schedule regular veterinary visits."
+        ]
+    },
+    "snake": {
+        careRoutine: [
+            "Feed appropriately sized rodents or other prey items.",
+            "Ensure the terrarium is clean and at the correct temperature.",
+            "Provide fresh water in a bowl.",
+            "Handle with care and only when necessary.",
+            "Check for signs of shedding and provide humidity as needed."
+        ]
+    },
+    "ferret": {
+        careRoutine: [
+            "Feed a high-protein diet and fresh water.",
+            "Provide space to play and explore.",
+            "Ensure the cage is large enough for them to move around.",
+            "Groom them regularly, especially if they have long fur.",
+            "Take them to the vet for regular checkups."
+        ]
+    },
+    "chinchilla": {
+        careRoutine: [
+            "Provide high-quality hay and fresh water.",
+            "Give them regular dust baths to keep their fur clean.",
+            "Ensure their cage is large enough with appropriate bedding.",
+            "Avoid direct sunlight and high temperatures.",
+            "Visit the vet regularly to ensure good health."
+        ]
+    },
+    "lizard": {
+        careRoutine: [
+            "Feed appropriately sized insects or vegetables.",
+            "Provide UVB lighting and a warm basking area.",
+            "Ensure the habitat is large enough with proper humidity.",
+            "Change the water regularly and offer fresh water daily.",
+            "Monitor for signs of shedding and provide humidity if necessary."
+        ]
+    },
+    "cow":{
+        careRoutine: [
+        "Clean and comfortable living quarters for cows.",
+        "Proper grooming to maintain hygiene and health.",
+        "Nutritious diet.",
+        "Hoof care.",
+        "Disease prevention."        
+        ]
+    },
+    "buffalo":{
+        careRoutine: [
+        "Provide a balanced diet of grass, silage, hay, and grains to ensure proper nutrition.",
+        "Ensure constant access to fresh, clean water, especially after meals.",
+        "Offer mineral supplements like calcium, phosphorus, and salt as needed.",
+        "Provide a dry, well-ventilated shelter to protect buffaloes from extreme weather.",
+        "Use clean straw or hay bedding in the shelter and replace it regularly to maintain cleanliness.",
+        "Allow buffaloes time for daily exercise by letting them graze or walk in open areas.",
+        "Regularly check for external parasites such as ticks and lice and provide deworming treatments.",
+        "Trim their hooves regularly to avoid overgrowth and infections.",
+        "Monitor buffaloes for signs of illness, such as lethargy or loss of appetite, and consult a vet if necessary.",
+        "Follow a consistent milking schedule if the buffalo is used for milk production, typically twice daily."
+        ]
+    },
+    "sheep":{
+        careRoutine: [
+        "Provide a balanced diet consisting of high-quality hay, fresh pasture, and grains as needed for energy and nutrients.",
+        "Ensure constant access to fresh, clean water throughout the day.",
+        "Offer mineral supplements, especially salt and trace minerals, to support overall health.",
+        "Provide a clean, dry shelter or barn to protect them from extreme weather conditions such as rain, wind, or cold.",
+        "Use clean bedding such as straw or hay to keep the living area comfortable and dry.",
+        "Regularly check and trim hooves to prevent overgrowth and infections.",
+        "Give sheep time to graze daily on fresh pasture to support digestion and natural behavior.",
+        "Vaccinate sheep against common diseases, such as clostridial infections, foot-and-mouth disease, and more, as recommended by a veterinarian.",
+        "Regularly check for signs of parasites, such as worms, lice, or mites, and deworm as necessary.",
+        "Ensure that sheep are sheared annually, typically in the spring, to remove excess wool and prevent heat stress.",
+        "Monitor for signs of illness, such as lethargy, loss of appetite, or abnormal behavior, and consult a vet if needed."
+        ]
+    
+    },
+};
+
+// Function to fetch animal care routine from the simulated API
+function fetchAnimalCare(animal) {
+    return new Promise((resolve, reject) => {
+        // Simulate an API delay
+        setTimeout(() => {
+            if (animalCareAPI[animal]) {
+                resolve(animalCareAPI[animal].careRoutine);
+            } else {
+                reject('Animal care data not found');
+            }
+        }, 1000);  // 1 second delay to simulate API response time
+    });
+}
+
+// Function to create an animal card
+function createAnimalCard(animal, imgSrc, name) {
+    const card = document.createElement('div');
+    card.classList.add('animal-card');
+
+    const animalImage = document.createElement('img');
+    animalImage.src = imgSrc;
+    animalImage.alt = name;
+    card.appendChild(animalImage);
+
+    const animalName = document.createElement('h2');
+    animalName.textContent = name;
+    card.appendChild(animalName);
+
+    const description = document.createElement('p');
+    description.textContent = `Click below to learn about the care routine of a ${name}.`;
+    card.appendChild(description);
+
+    const careBtn = document.createElement('button');
+    careBtn.classList.add('care-btn');
+    careBtn.textContent = 'View Care Routine';
+    card.appendChild(careBtn);
+
+    // Care routine div (hidden initially)
+    const careRoutineDiv = document.createElement('div');
+    careRoutineDiv.classList.add('care-routine');
+    card.appendChild(careRoutineDiv);
+
+    // Button click handler to fetch care routine
+    careBtn.addEventListener('click', async () => {
+        careRoutineDiv.style.display = 'block';
+        careRoutineDiv.innerHTML = '<h3>Care Routine:</h3><ul></ul>';
+        
+        try {
+            const careRoutine = await fetchAnimalCare(animal);
+            const ul = careRoutineDiv.querySelector('ul');
+            careRoutine.forEach(care => {
+                const li = document.createElement('li');
+                li.textContent = care;
+                ul.appendChild(li);
+            });
+        } catch (error) {
+            careRoutineDiv.innerHTML = '<h3>Error fetching care routine.</h3>';
+        }
+    });
+
+    return card;
+}
+
+// Function to load all animal cards into the page
+function loadAnimalCards() {
+    const animals = [
+        { name: 'Cat', imgSrc: 'https://icatcare.org/app/uploads/2018/07/Thinking-of-getting-a-cat.png', animal: 'cat' },
+        { name: 'Dog', imgSrc: 'https://placedog.net/300/200', animal: 'dog' },
+        { name: 'Rabbit', imgSrc: 'https://th.bing.com/th/id/OIP.XstdonaYf0Fib9z-IX-rtwHaGl?rs=1&pid=ImgDetMain', animal: 'rabbit' },
+        { name: 'Hamster', imgSrc: 'https://th.bing.com/th/id/R.1b266df83a99bce6bec40559441a632b?rik=zThZiOGBPMMb2w&riu=http%3a%2f%2fwallsdesk.com%2fwp-content%2fuploads%2f2016%2f10%2fHamster-Computer-Wallpaper.jpg&ehk=%2fbomkIblpCbEgWC03iRtWvrbJ60NVxnEe0Sp2x%2buQAs%3d&risl=&pid=ImgRaw&r=0', animal: 'hamster' },
+        { name: 'Parrot', imgSrc: 'https://static.wixstatic.com/media/3d5dc1_abc85a86bae54f69baa4f07a4e8e741a.jpg/v1/fit/w_500,h_500,q_90/file.jpg', animal: 'parrot' },
+        { name: 'Guinea Pig', imgSrc: 'https://th.bing.com/th/id/OIP.Fop5yQZcCh0lXQQrhRrt9AHaE8?rs=1&pid=ImgDetMain', animal: 'guinea_pig' },
+        { name: 'Fish', imgSrc: 'https://www.thesprucepets.com/thmb/FaV5emTn8mU1sOBwdrwgYIHXyhk=/3600x2400/filters:fill(auto,1)/GettyImages-642062284-e7f852f513b74721b00a3a523021f3c0.jpg', animal: 'fish' },
+        { name: 'Turtle', imgSrc: 'https://th.bing.com/th/id/OIP.cH0K1mxI1lp6UYWYnJZa_gHaE4?rs=1&pid=ImgDetMain', animal: 'turtle' },
+        { name: 'Horse', imgSrc: 'https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photos/4110287/horse.jpg', animal: 'horse' },
+        { name: 'Snake', imgSrc: 'https://th.bing.com/th/id/OIP.hlh6qvRPct8tpNKfnTFKrwAAAA?rs=1&pid=ImgDetMain', animal: 'snake' },
+        { name: 'Ferret', imgSrc: 'https://th.bing.com/th/id/OIP.zbMxtWLvCVCMFZG0VAekMQHaE6?rs=1&pid=ImgDetMain', animal: 'ferret' },
+        { name: 'Chinchilla', imgSrc: 'https://th.bing.com/th/id/OIP.X5NVulAQiic_-RwRdnTT8AHaEw?rs=1&pid=ImgDetMain', animal: 'chinchilla' },
+        { name: 'Lizard', imgSrc: 'https://petshoper.com/wp-content/uploads/2019/11/dwarf-bearded-dragon-best-lizard-for-pets.jpg', animal: 'lizard' },
+        { name: 'cow', imgSrc: 'https://th.bing.com/th/id/OIP.XlSeJTL5XREoUBwo231wswHaFj?rs=1&pid=ImgDetMain', animal: 'cow' },
+        { name: 'buffalo', imgSrc: 'https://2.bp.blogspot.com/-yF04xOnx4Mo/UeQ_2AkcxgI/AAAAAAAAAtU/MwoO100YkKA/s1600/Cape-Buffalo.JPG', animal: 'buffalo' },
+        { name: 'sheep', imgSrc: 'https://th.bing.com/th/id/OIP.9IFzDU0Q9kTxwV8vpRx3uwHaEv?rs=1&pid=ImgDetMain', animal: 'sheep' },
+        ];
+
+    const container = document.getElementById('animalCardsContainer');
+    animals.forEach(animal => {
+        const card = createAnimalCard(animal.animal, animal.imgSrc, animal.name);
+        container.appendChild(card);
+    });
+}
+
+// Load the animal cards when the page loads
+loadAnimalCards();
+
+    </script>
+</body>
+</html>

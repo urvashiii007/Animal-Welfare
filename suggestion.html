@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Health Shelter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 2.5;
+        }
+        
+        header {
+            background: #042743;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        
+        header .logo h1 {
+            font-size: 30px;
+        }
+        
+        
+        .hero {
+            background: #f2f2f2;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .suggestions-form {
+            background: #e1f7d5;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .suggestions-form textarea {
+            width: 80%;
+            height: 100px;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        
+        .suggestions-form button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .suggestions-form button:hover {
+            background-color: #45a049;
+        }
+        
+        .donation {
+            background: #ffcccb;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .donation button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .donation button:hover {
+            background-color: #0056b3;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        footer a {
+            color: #ffcccb;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header nav ul {
+                flex-direction: column;
+            }
+        
+            .hero h2 {
+                font-size: 2em;
+            }
+        
+            .suggestions-form textarea {
+                width: 90%;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <h1>Animal Health Shelter</h1>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Help Us Improve Animal Health Shelters</h2>
+
+        <p>It is not only about health and shelters, but by your suggestions, we can improve their conditions more better and, with your little contribution, we can provide them with a better life.  </p>
+        <p> Your suggestions and donations can make a huge difference.</p>
+    </section>
+
+    <!-- Share Suggestions Section -->
+    <section id="suggestions" class="suggestions-form">
+        <h3>Share Your Suggestions</h3>
+        <form id="suggestionForm" action="#" method="POST">
+            <textarea name="suggestion" id="suggestion" placeholder="Your suggestion..." required></textarea>
+            <button type="submit">Submit Suggestion</button>
+        </form>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="donation">
+        <h3>Donate to Animal Health Shelter</h3>
+        <p>Your donation will help improve food and care for animals in shelters.</p>
+        <button onclick="donate()">Donate Now</button>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Animal Health Shelter. All rights reserved.</p>
+        <p>Follow us on social media: <a href="#">Facebook</a> | <a href="#">Instagram</a></p>
+    </footer>
+
+    <script>
+        // Handle suggestion form submission
+document.getElementById('suggestionForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const suggestion = document.getElementById('suggestion').value;
+    if (suggestion) {
+        alert('Thank you for your suggestion!');
+        document.getElementById('suggestion').value = ''; // Clear textarea
+    } else {
+        alert('Please provide a suggestion.');
+    }
+});
+
+// Redirect to donation page (or you can integrate payment gateways)
+function donate() {
+    window.location.href = 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=YOUR_PAYPAL_EMAIL&item_name=Donation&amount=${amount}&currency_code=USD&return=https://www.yourwebsite.com/thank-you&cancel_return=https://www.yourwebsite.com/cancel';  // Replace with actual donation link
+}
+
+    </script>
+</body>
+</html>

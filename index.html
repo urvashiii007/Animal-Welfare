@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FootPrints</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/9035065_paw_icon.png" alt="Website Logo" id="logo-img">
+            <p id="website-name">FootPrints</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">General</a></li>
+            <li><a href="#" id="community">Community</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+</header>
+ 
+
+  <!-- Body Section with Background Image and Slogan -->
+  <section id="hero">
+    <div class="hero-content">
+        <h1>Animal Care, Compassion, and Support</h1>
+        <p>Your go-to resource for taking care of animals in need.</p>
+    </div>
+</section>
+
+<!-- Cards Section -->
+<section class="cards">
+    <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.irPdjWlSofkD0rl16O2_sgAAAA?rs=1&pid=ImgDetMain" alt="Animal Help Image">
+        <h2>Animal Help</h2>
+        <p>Get assistance for animals in distress.</p>
+        <button class="read-more" onclick="openPage('animalhelp.html')">Read More</button>
+    </div>
+    <div class="card">
+        <img src="https://s7d2.scene7.com/is/image/TWCNews/CowHug_STL_061623" alt="Animal Care Image">
+        <h2>Animal Care</h2>
+        <p>Learn how to care for animals with love and respect.</p>
+        <button class="read-more" onclick="openPage('animalcare.html')">Read More</button>
+    </div>
+    <div class="card">
+        <img src="https://www.woah.org/app/uploads/2023/05/woah-activity-report-2022-the-humans-behind-animal-health.png" alt="Animal Suggestion Image">
+        <h2>Animal Suggestion</h2>
+        <p>Suggest ways to improve animal welfare.</p>
+        <button class="read-more" onclick="openPage('suggestion.html')">Read More</button>
+    </div>
+</section>
+
+  <script src="script.js"></script>
+</body>
+</html>

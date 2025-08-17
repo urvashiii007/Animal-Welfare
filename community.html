@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register & Login</title>
+  <style>
+    
+  
+  /**/
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    background: url('https://ontariospca.ca/wp-content/uploads/2022/11/pexels-ivan-babydov-7788657-scaled.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.333);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 900;
+    font-size: 40px;
+    color: black;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: black;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+}
+input:focus{
+  border-color: #007bff;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.switch-form {
+    text-align: center;
+    font-size: 14px;
+}
+
+.switch-form a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive styling for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input, button {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+
+  </style>
+  </head> 
+  <body>
+    <div class="background">
+        <div class="container">
+            <!-- Login Form -->
+            <div class="form-container" id="login-form">
+                <h2>Login</h2>
+                <form id="login-form-submit">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit">Login</button>
+                    <p class="switch-form">Don't have an account? <a href="#" id="go-to-register">Register here</a></p>
+                </form>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="form-container" id="register-form" style="display: none;">
+                <h2>Register</h2>
+                <form id="register-form-submit">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="register-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="register-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit">Register</button>
+                    <p class="switch-form">Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+  
+</body>  
+
+ <script>
+  // Get form containers
+const loginForm = document.getElementById("login-form");
+const registerForm = document.getElementById("register-form");
+
+// Get the links to switch between forms
+const goToRegister = document.getElementById("go-to-register");
+const goToLogin = document.getElementById("go-to-login");
+
+// Switch to register form
+goToRegister.addEventListener("click", (event) => {
+    event.preventDefault();
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+});
+
+// Switch to login form
+goToLogin.addEventListener("click", (event) => {
+    event.preventDefault();
+    registerForm.style.display = "none";
+    loginForm.style.display = "block";
+});
+
+// Handle login form submission (for demonstration)
+const loginFormSubmit = document.getElementById("login-form-submit");
+loginFormSubmit.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+    alert(`Login successful!\nEmail: ${email}\nPassword: ${password}`);
+    loginForm.reset();
+});
+
+// Handle registration form submission (for demonstration)
+const registerFormSubmit = document.getElementById("register-form-submit");
+registerFormSubmit.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = document.getElementById("name").value;
+    const dob = document.getElementById("dob").value;
+    const email = document.getElementById("register-email").value;
+    const password = document.getElementById("register-password").value;
+    alert(`Registration successful!\nName: ${name}\nDOB: ${dob}\nEmail: ${email}\nPassword: ${password}`);
+    registerForm.reset();
+});
+
+
+ </script>
+</body>
+</html>
